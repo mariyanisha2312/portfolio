@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariya Nisha S | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        #hero h1 span {
+            color: var(--accent-color);
+        }
+
+        #hero h2 {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .summary {
+            max-width: 700px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Section Global Styles */
+        section {
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* Grid Framework */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Skills Section */
+        .skills-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-category h3 {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        .project-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Education & Certs layout */
+        .edu-item, .cert-item {
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .edu-item h3, .cert-item h3 {
+            font-size: 1.2rem;
+        }
+
+        .edu-meta {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-item {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-item i {
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">MN.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <section id="about">/</section>
+        <h1>Hi, I'm <span>Mariya Nisha S</span></h1>
+        <h2>MCA Student & Aspiring Software Developer</h2>
+        <p class="summary">
+            Highly motivated MCA student with a strong foundation in software development and data analysis. 
+            Proficient in Python, SQL, and Full-stack technologies, with a keen interest in Machine Learning and Innovation.
+        </p>
+        
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/mariya-nisha-s-a24b00330?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:mariyanisha22@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="skills-category">
+                    <h3><i class="fa-solid fa-code"></i> Languages</h3>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">JavaScript (Basics)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="skills-category">
+                    <h3><i class="fa-solid fa-laptop-code"></i> Web Development</h3>
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">React JS</span>
+                        <span class="tag">Node JS</span>
+                        <span class="tag">PHP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="skills-category">
+                    <h3><i class="fa-solid fa-database"></i> Databases & ML</h3>
+                    <div class="tags">
+                        <span class="tag">Oracle SQL</span>
+                        <span class="tag">Data Analysis</span>
+                        <span class="tag">Model Development</span>
+                        <span class="tag">Algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid">
+            <div class="card project-card">
+                <h3>CLTV & Churn Relationship</h3>
+                <p>Analyzed customer lifetime value (CLTV) and retention patterns within the telecom industry to identify churn risk factors using predictive data analytics.</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Data Analysis</span>
+                </div>
+            </div>
+            <div class="card project-card">
+                <h3>iPhone Sales Analysis</h3>
+                <p>Examined sales performance trends and factors influencing sales dynamics over specific time periods using advanced data visualization tools.</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Data Visualization</span>
+                </div>
+            </div>
+            <div class="card project-card">
+                <h3>Coffee Shop Management System</h3>
+                <p>Designed and implemented a full-stack management system to streamline daily operations and optimize structural efficiency.</p>
+                <div class="tags">
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">DBMS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education & Certs</h2>
+        <div class="grid">
+            <div>
+                <h3 style="margin-bottom: 1.5rem; color: var(--accent-color);">Education</h3>
+                <div class="edu-item">
+                    <h3>Master of Computer Applications (MCA)</h3>
+                    <div class="edu-meta">Hindusthan College of Arts & Science | 2024 - 2026</div>
+                </div>
+                <div class="edu-item">
+                    <h3>B.Voc. Data Science</h3>
+                    <div class="edu-meta">The American College | 2021 - 2024</div>
+                </div>
+                <div class="edu-item">
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <div class="edu-meta">The American College | 2021 - 2024</div>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 1.5rem; color: var(--accent-color);">Certifications</h3>
+                <div class="cert-item">
+                    <h3>Introduction to Generative AI</h3>
+                    <div class="edu-meta">Microsoft</div>
+                </div>
+                <div class="cert-item">
+                    <h3>Foundations of Data Science</h3>
+                    <div class="edu-meta">Coursera</div>
+                </div>
+                <div class="cert-item">
+                    <h3>Cybersecurity Awareness</h3>
+                    <div class="edu-meta">LinkedIn</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Based in Madurai. Feel free to reach out for research, development, or innovation opportunities!</p>
+            
+            <a href="https://www.linkedin.com/in/mariya-nisha-s-a24b00330?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-item">
+                <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+            </a>
+            <a href="mailto:mariyanisha22@gmail.com" class="contact-item">
+                <i class="fa-solid fa-envelope"></i> mariyanisha22@gmail.com
+            </a>
+            <a href="tel:+919342661863" class="contact-item">
+                <i class="fa-solid fa-phone"></i> +91 9342661863
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Mariya Nisha S. Built with passion and code.</p>
+    </footer>
+
+</body>
+</html>
